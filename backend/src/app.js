@@ -24,11 +24,25 @@ class CorsForbiddenError extends Error {
 }
 
 export function parseAllowedOrigins(rawOrigins, nodeEnv = process.env.NODE_ENV) {
-  if (typeof rawOrigins === "string" && rawOrigins.trim().length > 0) {
-    return rawOrigins
-      .split(",")
-      .map((origin) => origin.trim().replace(/\/+$/, ""))
-      .filter(Boolean);
+  const configured =
+    typeof rawOrigins === "string" && rawOrigins.trim().length > 0
+      ? rawOrigins
+          .split(",")
+          .map((origin) => origin.trim().replace(/\/+$/, ""))
+          .filter(Boolean)
+      : [];
+
+  const vercelOrigins = [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ]
+    .filter((host) => typeof host === "string" && host.trim().length > 0)
+    .map((host) => `https://${host.trim().replace(/^https?:\/\//, "").replace(/\/+$/, "")}`);
+
+  const combined = [...new Set([...configured, ...vercelOrigins])];
+  if (combined.length > 0) {
+    return combined;
   }
   return nodeEnv === "production" ? [] : DEFAULT_DEV_ORIGINS;
 }
@@ -40,7 +54,7 @@ export function createApp({
   rateLimitWindowMs = Number(process.env.RATE_LIMIT_WINDOW_MS) || 60_000,
   rateLimitMax = Number(process.env.RATE_LIMIT_MAX) || 20,
   maxMessageLength = Number(process.env.MAX_MESSAGE_LENGTH) || 1000,
-  trustProxy = Number(process.env.TRUST_PROXY) || 0,
+  trustProxy = Number(process.env.TRUST_PROXY) || (process.env.VERCEL ? 1 : 0),
   brandName = process.env.BRAND_NAME || "Aman Rangani's Portfolio",
   allowNoOrigin = true,
 } = {}) {

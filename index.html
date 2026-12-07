@@ -212,9 +212,16 @@ cv.parentNode.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRec
 (function D(){x.clearRect(0,0,W,H);for(const p of pts){const dx=p.x-ptr.x,dy=p.y-ptr.y,d=Math.hypot(dx,dy),f=d<160?(160-d)/160:0;p.x+=(p.ox+dx/(d||1)*f*40-p.x)*.12;p.y+=(p.oy+dy/(d||1)*f*40-p.y)*.12;x.fillStyle=`rgba(236,235,230,${.14+f*.8})`;x.fillRect(p.x,p.y,1.5+f*3,1.5+f*3)}if(!RM)requestAnimationFrame(D)})();
 </script>
 
+<script>
+  window.GeminiChatWidgetConfig = {
+    apiUrl:
+      location.hostname === "localhost" || location.hostname === "127.0.0.1"
+        ? "http://localhost:3000/api/chat"
+        : "/api/chat"
+  };
+</script>
 <script
-  src="https://cdn.jsdelivr.net/gh/amandev11/chatbot@c2714ca/widget/widget.js"
-  data-api-url="http://localhost:3000/api/chat"
+  src="./widget/widget.js"
   data-title="Aman's AI Assistant"
   data-subtitle="Ask about my projects & experience"
   data-welcome="Hi! Ask me anything about Aman Rangani's projects (CampusOS, LuxMusic, Quiza, GramIQ) or how to get in touch."

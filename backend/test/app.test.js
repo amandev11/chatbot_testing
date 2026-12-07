@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { createApp } from "../src/app.js";
+import { createApp, parseAllowedOrigins } from "../src/app.js";
 import { loadKnowledgeBase } from "../src/rag.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -206,5 +206,29 @@ test("POST /api/chat returns 503 when GEMINI_API_KEY is not configured", async (
       body: JSON.stringify({ message: "Hello" }),
     });
     assert.equal(res.status, 503);
+  });
+});
+
+test("parseAllowedOrigins merges Vercel deployment URLs automatically", () => {
+  const prevUrl = process.env.VERCEL_URL;
+  process.env.VERCEL_URL = "chatbot-testing-preview.vercel.app";
+  try {
+    const origins = parseAllowedOrigins("https://amandev11.github.io", "production");
+    assert.ok(origins.includes("https://amandev11.github.io"));
+    assert.ok(origins.includes("https://chatbot-testing-preview.vercel.app"));
+  } finally {
+    if (prevUrl === undefined) delete process.env.VERCEL_URL;
+    else process.env.VERCEL_URL = prevUrl;
+  }
+});
+
+test("Vercel serverless entrypoint api/index.js handles GET /api/health", async () => {
+  const { default: vercelApp } = await import("../../api/index.js");
+  await withServer(vercelApp, async (baseUrl) => {
+    const res = await fetch(`${baseUrl}/api/health`);
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.equal(data.status, "ok");
+    assert.ok(data.knowledgeEntries >= 7);
   });
 });
