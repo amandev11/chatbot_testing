@@ -1,7 +1,7 @@
 import "dotenv/config";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createApp } from "./app.js";
+import { createApp } from "./createApp.js";
 import { createGeminiClient } from "./gemini.js";
 import { loadKnowledgeBase } from "./rag.js";
 

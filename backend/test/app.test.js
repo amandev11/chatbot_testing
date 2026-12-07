@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { createApp, parseAllowedOrigins } from "../src/app.js";
+import { createApp, parseAllowedOrigins } from "../src/createApp.js";
 import { loadKnowledgeBase } from "../src/rag.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));

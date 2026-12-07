@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createApp } from "../backend/src/app.js";
+import { createApp } from "../backend/src/createApp.js";
 import { createGeminiClient } from "../backend/src/gemini.js";
 import { loadKnowledgeBase } from "../backend/src/rag.js";
 

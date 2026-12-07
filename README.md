@@ -12,7 +12,7 @@ Aman Rangani's personal portfolio website (`index.html`) paired with a secure Ge
 ├── package.json               # Root dependencies & scripts for Vercel / Node
 ├── vercel.json                # Routes /api/* to Vercel serverless Express entrypoint
 ├── api/
-│   └── index.js               # Vercel serverless adapter wrapping backend/src/app.js
+│   └── index.js               # Vercel serverless adapter wrapping backend/src/createApp.js
 ├── widget/
 │   └── widget.js              # Standalone Shadow DOM, zero-innerHTML XSS-safe chat widget
 └── backend/
@@ -20,7 +20,7 @@ Aman Rangani's personal portfolio website (`index.html`) paired with a secure Ge
     ├── knowledge.json         # Portfolio knowledge base (CampusOS, LuxMusic, Anushka Dubey, Quiza, GramIQ, Contact)
     ├── package.json
     ├── src/
-    │   ├── app.js             # Express app: Helmet, CORS allowlist, IP rate limiting, plain-text validation
+    │   ├── createApp.js       # Express app: Helmet, CORS allowlist, IP rate limiting, plain-text validation
     │   ├── gemini.js          # @google/genai SDK client with timeout & automatic fallback model
     │   ├── guardrails.js      # Plain-text-only input validation (no uploads) & untrusted prompt delimiters
     │   ├── rag.js             # Local BM25 RAG search over knowledge.json
