@@ -1,0 +1,51 @@
+[
+  {
+    "id": "about-aman",
+    "title": "About Aman Rangani",
+    "category": "Profile",
+    "tags": ["aman", "rangani", "developer", "portfolio", "jaipur", "india", "bio", "skills"],
+    "content": "Aman Rangani is a web developer based in Jaipur, India, who builds web products that feel fast, clear, and alive. He designs and codes complete projects independently—from the user interface and application logic to deployment—and has 5 self-built live projects showcased on his portfolio."
+  },
+  {
+    "id": "projects-overview",
+    "title": "Aman's Live Projects Overview",
+    "category": "Projects",
+    "tags": ["projects", "work", "built", "apps", "portfolio", "live"],
+    "content": "Aman Rangani has built 5 live web projects featured on his portfolio: (1) CampusOS — a campus platform (campusos-drab.vercel.app), (2) LuxMusic — a music web app (luxmusic-mocha.vercel.app), (3) Anushka Dubey — a custom portfolio site (anushkadubey.vercel.app), (4) Quiza — an interactive quiz app (quiza.freebuff.app), and (5) GramIQ — a web application (gramiq.freebuff.app)."
+  },
+  {
+    "id": "project-campusos",
+    "title": "CampusOS Project",
+    "category": "Projects",
+    "tags": ["campusos", "campus", "platform", "vercel"],
+    "content": "CampusOS is a self-built campus platform created by Aman Rangani, covering interface design, application logic, and deployment. It is live at https://campusos-drab.vercel.app/ and can be previewed directly inside the portfolio's interactive project modal."
+  },
+  {
+    "id": "project-luxmusic",
+    "title": "LuxMusic Project",
+    "category": "Projects",
+    "tags": ["luxmusic", "music", "app", "audio", "vercel"],
+    "content": "LuxMusic is a music web application designed and built end-to-end by Aman Rangani. It is deployed live at https://luxmusic-mocha.vercel.app and supports desktop and mobile previews on his portfolio."
+  },
+  {
+    "id": "project-anushka-dubey",
+    "title": "Anushka Dubey Portfolio Site",
+    "category": "Projects",
+    "tags": ["anushka", "dubey", "portfolio", "website", "client"],
+    "content": "Anushka Dubey is a custom portfolio website designed, built, and deployed by Aman Rangani. The live site is hosted at https://anushkadubey.vercel.app."
+  },
+  {
+    "id": "project-quiza-gramiq",
+    "title": "Quiza and GramIQ Web Apps",
+    "category": "Projects",
+    "tags": ["quiza", "gramiq", "quiz", "web app", "freebuff"],
+    "content": "Quiza (https://quiza.freebuff.app) is an interactive quiz application, and GramIQ (https://gramiq.freebuff.app) is a web application. Both were independently designed, developed, and launched by Aman Rangani."
+  },
+  {
+    "id": "contact-aman",
+    "title": "Contact Aman Rangani & GitHub",
+    "category": "Contact",
+    "tags": ["contact", "email", "hire", "github", "reach", "collaborate", "jaipur"],
+    "content": "You can contact Aman Rangani for collaborations, freelance work, or project ideas by emailing amanrangani.20@gmail.com (there is also a one-click Copy Email button in the Contact section). His GitHub profile is https://github.com/amandev11, and he works from Jaipur, India (IST)."
+  }
+]
